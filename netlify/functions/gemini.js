@@ -74,7 +74,11 @@ exports.handler = async (event) => {
     const queue = FALLBACK_MODELS.includes(requestedModel)
       ? [requestedModel, ...FALLBACK_MODELS.filter((m) => m !== requestedModel)]
       : [...FALLBACK_MODELS];
-
+payload.systemInstruction = {
+      parts: [{
+        text: "IMPORTANT: Write ALL feedback, explanations, notes, tips, and summaries STRICTLY in Russian (на русском языке). Keep English ONLY for JSON keys, transcript, band8_sample, and quoted student words inside fixes."
+      }]
+    };
     const bodyStr = JSON.stringify(payload);
     let lastStatus = 503;
     let lastText = JSON.stringify({
