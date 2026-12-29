@@ -1,8 +1,25 @@
-// Netlify Function proxy for Gemini API with automatic fallback on 503/429
+// Netlify Function proxy for Gemini API with 10s-safe timeout & fallback
 const FALLBACK_MODELS = [
   "gemini-3.5-flash-lite",
   "gemini-3.8-flash",
 ];
+
+async function callWithTimeout(url, body, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const resp = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body,
+      signal: controller.signal,
+    });
+    const text = await resp.text();
+    return { ok: resp.ok, status: resp.status, text };
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 exports.handler = async (event) => {
   const cors = {
@@ -50,34 +67,37 @@ exports.handler = async (event) => {
     payload.generationConfig = {
       ...(payload.generationConfig || {}),
       responseMimeType: "application/json",
-      maxOutputTokens: 2048,
+      maxOutputTokens: 1536,
       temperature: 0.25,
     };
 
-    // Put requested model first if it's in our allowed list
     const queue = FALLBACK_MODELS.includes(requestedModel)
       ? [requestedModel, ...FALLBACK_MODELS.filter((m) => m !== requestedModel)]
       : [...FALLBACK_MODELS];
 
-    let lastStatus = 500;
-    let lastText = JSON.stringify({ error: { message: "Все модели временно недоступны." } });
+    const bodyStr = JSON.stringify(payload);
+    let lastStatus = 503;
+    let lastText = JSON.stringify({
+      error: { message: "Сервер Google отвечает слишком долго. Попробуй ещё раз через пару секунд." },
+    });
 
-    for (const model of queue) {
+    for (let i = 0; i < queue.length; i++) {
+      const model = queue[i];
+      const timeoutMs = i === 0 ? 4000 : 4500;
       const upstreamUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const resp = await fetch(upstreamUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const text = await resp.text();
-      if (resp.ok) {
-        return { statusCode: resp.status, headers: cors, body: text };
-      }
-      lastStatus = resp.status;
-      lastText = text;
-      // Retry next model only on temporary overload/rate-limit
-      if (resp.status !== 503 && resp.status !== 429 && resp.status !== 500) {
-        break;
+      try {
+        const res = await callWithTimeout(upstreamUrl, bodyStr, timeoutMs);
+        if (res.ok) {
+          return { statusCode: res.status, headers: cors, body: res.text };
+        }
+        lastStatus = res.status;
+        lastText = res.text;
+        if (res.status !== 503 && res.status !== 429 && res.status !== 500) {
+          break;
+        }
+      } catch (e) {
+        // Timeout on attempt 1 -> immediately fall back to model 2
+        continue;
       }
     }
 
