@@ -1,9 +1,8 @@
-// Netlify Function proxy for Gemini API (keeps GEMINI_API_KEY secret on the server)
-const DEFAULT_MODEL = "gemini-3.5-flash-lite";
-const ALLOWED_MODELS = new Set([
+// Netlify Function proxy for Gemini API with automatic fallback on 503/429
+const FALLBACK_MODELS = [
   "gemini-3.5-flash-lite",
   "gemini-3.8-flash",
-]);
+];
 
 exports.handler = async (event) => {
   const cors = {
@@ -37,8 +36,7 @@ exports.handler = async (event) => {
 
   try {
     const parsed = JSON.parse(event.body || "{}");
-    const requestedModel = String(parsed.model || DEFAULT_MODEL).trim();
-    const model = ALLOWED_MODELS.has(requestedModel) ? requestedModel : DEFAULT_MODEL;
+    const requestedModel = String(parsed.model || "").trim();
     const payload = parsed.payload;
 
     if (!payload || !Array.isArray(payload.contents)) {
@@ -49,7 +47,6 @@ exports.handler = async (event) => {
       };
     }
 
-    // Force strict, non-truncated JSON for Writing / Speaking text / Speaking audio
     payload.generationConfig = {
       ...(payload.generationConfig || {}),
       responseMimeType: "application/json",
@@ -57,19 +54,34 @@ exports.handler = async (event) => {
       temperature: 0.25,
     };
 
-    const upstreamUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const resp = await fetch(upstreamUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
+    // Put requested model first if it's in our allowed list
+    const queue = FALLBACK_MODELS.includes(requestedModel)
+      ? [requestedModel, ...FALLBACK_MODELS.filter((m) => m !== requestedModel)]
+      : [...FALLBACK_MODELS];
 
-    const text = await resp.text();
-    return {
-      statusCode: resp.status,
-      headers: cors,
-      body: text,
-    };
+    let lastStatus = 500;
+    let lastText = JSON.stringify({ error: { message: "Все модели временно недоступны." } });
+
+    for (const model of queue) {
+      const upstreamUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const resp = await fetch(upstreamUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const text = await resp.text();
+      if (resp.ok) {
+        return { statusCode: resp.status, headers: cors, body: text };
+      }
+      lastStatus = resp.status;
+      lastText = text;
+      // Retry next model only on temporary overload/rate-limit
+      if (resp.status !== 503 && resp.status !== 429 && resp.status !== 500) {
+        break;
+      }
+    }
+
+    return { statusCode: lastStatus, headers: cors, body: lastText };
   } catch (err) {
     return {
       statusCode: 500,
