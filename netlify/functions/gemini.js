@@ -49,6 +49,14 @@ exports.handler = async (event) => {
       };
     }
 
+    // Force strict, non-truncated JSON for Writing / Speaking text / Speaking audio
+    payload.generationConfig = {
+      ...(payload.generationConfig || {}),
+      responseMimeType: "application/json",
+      maxOutputTokens: 2048,
+      temperature: 0.25,
+    };
+
     const upstreamUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const resp = await fetch(upstreamUrl, {
       method: "POST",
