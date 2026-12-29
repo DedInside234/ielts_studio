@@ -768,30 +768,9 @@
           <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">IELTS Coach — Speaking & Writing</h2>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Проверка по 4 официальным критериям IELTS с подробным разбором и примерами Band 8.0+.</p>
         </div>
-        <button id="sc-btn-api-toggle" type="button" class="text-xs font-bold px-3.5 py-2 rounded-xl border border-indigo-500/30 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 transition flex items-center gap-2">
-          <span id="sc-api-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span>Свой API-ключ (необязательно)</span>
-        </button>
       </div>
 
-      <!-- Optional API Drawer -->
-      <div id="sc-api-drawer" class="hidden rounded-2xl border border-indigo-500/30 bg-white dark:bg-[#101625] p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <p class="text-xs text-slate-600 dark:text-slate-300">Ключ хранится только локально в <code class="px-1 rounded bg-slate-200/70 dark:bg-white/10">localStorage</code> этого браузера.</p>
-          <button id="sc-btn-api-close" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">Скрыть</button>
-        </div>
-        <div class="grid sm:grid-cols-3 gap-2.5">
-          <input id="sc-api-key" type="password" placeholder="Свой API-ключ (если нужен)" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1020] border border-slate-300/80 dark:border-white/15 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
-          <input id="sc-api-model" type="text" placeholder="Модель (по умолчанию)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1020] border border-slate-300/80 dark:border-white/15 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="sc-api-status" class="text-xs text-slate-500 dark:text-slate-400">Статус: серверный режим</span>
-          <div class="flex items-center gap-2">
-            <button id="sc-btn-api-clear" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl border border-rose-500/30 text-rose-600 dark:text-rose-300 hover:bg-rose-500/10 transition">Очистить</button>
-            <button id="sc-btn-api-save" type="button" class="text-xs font-bold px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition">Сохранить</button>
-          </div>
-        </div>
-      </div>
+      <!-- Optional API Drawer removed from student UI -->
 
       <!-- Coach Mode Switcher: Speaking / Writing -->
       <div class="grid grid-cols-2 gap-1 bg-slate-200/80 dark:bg-white/[0.06] border border-slate-300/40 dark:border-white/[0.08] p-1 rounded-2xl max-w-md">
@@ -2539,11 +2518,15 @@
     }
 
     function scUpdateApiBadge() {
+      const dot = document.getElementById("sc-api-dot");
+      const status = document.getElementById("sc-api-status");
+      const keyEl = document.getElementById("sc-api-key");
+      const modelEl = document.getElementById("sc-api-model");
       const ok = Boolean(scState.apiKey && scState.apiKey.trim().length > 10);
-      document.getElementById("sc-api-dot").className = "w-2 h-2 rounded-full " + (ok ? "bg-emerald-400" : "bg-sky-400");
-      document.getElementById("sc-api-status").textContent = ok ? "Статус: используется свой ключ" : "Статус: серверная проверка активна";
-      document.getElementById("sc-api-key").value = scState.apiKey || "";
-      document.getElementById("sc-api-model").value = scState.apiModel || "gemini-3.5-flash-lite";
+      if (dot) dot.className = "w-2 h-2 rounded-full " + (ok ? "bg-emerald-400" : "bg-sky-400");
+      if (status) status.textContent = ok ? "Статус: используется свой ключ" : "Статус: серверная проверка активна";
+      if (keyEl) keyEl.value = scState.apiKey || "";
+      if (modelEl) modelEl.value = scState.apiModel || "gemini-3.5-flash-lite";
     }
 
     function scRenderHistory() {
@@ -2727,23 +2710,41 @@ Respond ONLY with valid JSON:
       if (r.summary) html += `<div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 text-xs sm:text-sm text-slate-800 dark:text-indigo-100"><strong>Совет:</strong> ${esc(r.summary)}</div>`;
       if (r.fixes && r.fixes.length) html += `<div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25 space-y-1.5"><div class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-300">Что исправить</div><ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 dark:text-slate-200 space-y-1">${r.fixes.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`;
       if (r.improved) html += `<div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-2"><div class="flex items-center justify-between gap-2"><span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Пример ответа Band 8.0+</span><button id="sc-btn-speak-imp" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-600 text-white transition">Озвучить</button></div><p class="text-xs sm:text-sm text-slate-800 dark:text-emerald-50 leading-relaxed">${esc(r.improved)}</p></div>`;
+      html += `<div class="pt-1 flex justify-end"><button id="sc-btn-copy-report" type="button" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold transition shadow-sm">📋 Скопировать отчёт учителю</button></div>`;
       document.getElementById("sc-res-details").innerHTML = html;
       const bi = document.getElementById("sc-btn-speak-imp");
       if (bi && r.improved) bi.addEventListener("click", () => speak(r.improved));
+      const scCopyBtn = document.getElementById("sc-btn-copy-report");
+      if (scCopyBtn) {
+        const scQText = scQ().q;
+        scCopyBtn.addEventListener("click", () => {
+          copyTextSafe(buildTeacherReport({
+            section: `Speaking Coach · Part ${scState.part}`,
+            task: scQText,
+            overall: r.overall,
+            criteria: r.criteria,
+            answerLabel: "Ответ ученика",
+            answer: answerText,
+            summary: r.summary,
+            fixes: r.fixes,
+            improved: r.improved
+          }), scCopyBtn);
+        });
+      }
       scState.history.unshift({ ts: new Date().toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}), part: scState.part, q: scQ().q, band: r.overall, mode: r.mode, words: answerText.trim().split(/\s+/).length });
       scState.history = scState.history.slice(0, 20);
       scSave(); scRenderHistory();
       document.getElementById("sc-results").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    document.getElementById("sc-btn-api-toggle").addEventListener("click", () => document.getElementById("sc-api-drawer").classList.toggle("hidden"));
-    document.getElementById("sc-btn-api-close").addEventListener("click", () => document.getElementById("sc-api-drawer").classList.add("hidden"));
-    document.getElementById("sc-btn-api-save").addEventListener("click", () => {
-      scState.apiKey = document.getElementById("sc-api-key").value.trim();
-      scState.apiModel = document.getElementById("sc-api-model").value.trim() || "gemini-3.5-flash-lite";
-      scSave(); scUpdateApiBadge(); showToast("Настройки API сохранены");
+    document.getElementById("sc-btn-api-toggle")?.addEventListener("click", () => document.getElementById("sc-api-drawer")?.classList.toggle("hidden"));
+    document.getElementById("sc-btn-api-close")?.addEventListener("click", () => document.getElementById("sc-api-drawer")?.classList.add("hidden"));
+    document.getElementById("sc-btn-api-save")?.addEventListener("click", () => {
+      scState.apiKey = document.getElementById("sc-api-key")?.value.trim() || "";
+      scState.apiModel = document.getElementById("sc-api-model")?.value.trim() || "gemini-3.5-flash-lite";
+      scSave(); scUpdateApiBadge(); showToast("Настройки сохранены");
     });
-    document.getElementById("sc-btn-api-clear").addEventListener("click", () => { scState.apiKey = ""; scSave(); scUpdateApiBadge(); showToast("Ключ удалён"); });
+    document.getElementById("sc-btn-api-clear")?.addEventListener("click", () => { scState.apiKey = ""; scSave(); scUpdateApiBadge(); showToast("Ключ удалён"); });
     document.querySelectorAll(".sc-part-btn").forEach(b => b.addEventListener("click", () => { scState.part = b.dataset.scpart; scState.qIdx = 0; scSave(); scRender(); }));
     document.getElementById("sc-btn-q-next").addEventListener("click", () => { scState.qIdx++; scRender(); });
     document.getElementById("sc-btn-q-speak").addEventListener("click", () => speak(scQ().q));
@@ -3396,7 +3397,25 @@ Respond ONLY with valid JSON:
       if (r.summary) html += `<div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-xs sm:text-sm text-slate-800 dark:text-sky-100"><strong>Совет:</strong> ${esc(r.summary)}</div>`;
       if (r.fixes && r.fixes.length) html += `<div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25 space-y-1.5"><div class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-300">Что исправить</div><ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 dark:text-slate-200 space-y-1">${r.fixes.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`;
       if (r.improved) html += `<div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-2"><div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Улучшенный вариант (Band 8.0+)</div><p class="text-xs sm:text-sm text-slate-800 dark:text-emerald-50 leading-relaxed whitespace-pre-line">${esc(r.improved)}</p></div>`;
+      html += `<div class="pt-1 flex justify-end"><button id="wc-btn-copy-report" type="button" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold transition shadow-sm">📋 Скопировать отчёт учителю</button></div>`;
       document.getElementById("wc-res-details").innerHTML = html;
+      const wcCopyBtn = document.getElementById("wc-btn-copy-report");
+      if (wcCopyBtn) {
+        const wcQText = wcPrompt().q;
+        wcCopyBtn.addEventListener("click", () => {
+          copyTextSafe(buildTeacherReport({
+            section: `Writing Coach · Task ${wcState.task}`,
+            task: wcQText,
+            overall: r.overall,
+            criteria: r.criteria,
+            answerLabel: "Эссе / ответ ученика",
+            answer: answerText,
+            summary: r.summary,
+            fixes: r.fixes,
+            improved: r.improved
+          }), wcCopyBtn);
+        });
+      }
       wcState.history.unshift({ ts: new Date().toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}), task: wcState.task, q: wcPrompt().q, band: r.overall, mode: r.mode, words: answerText.trim().split(/\s+/).length });
       wcState.history = wcState.history.slice(0, 20);
       wcSave(); wcRenderHistory();
@@ -4574,7 +4593,30 @@ Return ONLY valid JSON (no markdown fences) with these keys:
           ${r.transcript ? `<div class="p-2 rounded-lg bg-slate-100/80 dark:bg-white/[0.04] text-[11px] italic text-slate-600 dark:text-slate-300">Услышано: «${esc(r.transcript)}»</div>` : ""}
           <div class="grid sm:grid-cols-2 gap-2">${cards}</div>
           ${mpHtml}
-          ${r.tip_8 ? `<div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-semibold text-emerald-800 dark:text-emerald-200">🚀 К Band 8.0: ${esc(r.tip_8)}</div>` : ""}`;
+          ${r.tip_8 ? `<div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-semibold text-emerald-800 dark:text-emerald-200">🚀 К Band 8.0: ${esc(r.tip_8)}</div>` : ""}
+          <div class="pt-1 flex justify-end"><button id="sc-audio-copy-report" type="button" class="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-extrabold transition shadow-sm">📋 Скопировать отчёт учителю</button></div>`;
+        const scAudioCopyBtn = document.getElementById("sc-audio-copy-report");
+        if (scAudioCopyBtn) {
+          scAudioCopyBtn.addEventListener("click", () => {
+            const criteria = [["FC","Fluency & Coherence"], ["LR","Lexical Resource"], ["GRA","Grammatical Range"], ["PR","Pronunciation"]].map(([code, name]) => ({
+              code,
+              name,
+              score: r[code]?.score ?? "—",
+              note: r[code]?.note || ""
+            }));
+            copyTextSafe(buildTeacherReport({
+              section: `Speaking Coach (Аудио) · Part ${typeof scState !== "undefined" ? scState.part : ""}`.trim(),
+              task: qText,
+              overall: r.overall ?? "—",
+              criteria,
+              answerLabel: "Транскрипт ответа",
+              answer: r.transcript || "",
+              fixes: Array.isArray(r.mispronounced) ? r.mispronounced : [],
+              fixesTitle: "Звуки / ударения на доработку",
+              summary: r.tip_8 || ""
+            }), scAudioCopyBtn);
+          });
+        }
       } catch (err) {
         box.innerHTML = `<div class="text-rose-600 dark:text-rose-400 font-bold">Не удалось оценить аудио: ${String(err.message || err)}</div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Подожди пару секунд и нажми кнопку ещё раз.</div>`;
@@ -4913,10 +4955,27 @@ Return ONLY valid JSON (no markdown fences) with these keys:
           </div>
           <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs font-bold text-amber-800 dark:text-amber-200">🎯 Слабейшая секция: <strong>${weakest[0]} (${weakest[1].toFixed(1)})</strong> — начни следующий раз с неё!</div>
           <div class="flex flex-wrap gap-2 justify-center">
+            <button id="mk-copy-report" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold transition">📋 Скопировать отчёт учителю</button>
             <button id="mk-again" type="button" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">Пройти снова</button>
             <button id="mk-done" type="button" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-white/10 text-xs font-bold">Закрыть</button>
           </div>
         </div>`;
+        const mkCopyBtn = document.getElementById("mk-copy-report");
+        if (mkCopyBtn) {
+          mkCopyBtn.addEventListener("click", () => {
+            const ansParts = [];
+            if (mkWText && mkWText.trim()) ansParts.push(`Writing Task 2:\n${mkWText.trim()}`);
+            if (mkSText && mkSText.trim()) ansParts.push(`Speaking Part 2:\n${mkSText.trim()}`);
+            copyTextSafe(buildTeacherReport({
+              section: "Mock Exam (Полный пробный тест)",
+              overall: overall.toFixed(1),
+              criteria: entries.map(([name, val]) => ({ code: name, name: "", score: val.toFixed(1), note: "" })),
+              answerLabel: "Ответы ученика (Writing / Speaking)",
+              answer: ansParts.join("\n\n"),
+              summary: `Слабейшая секция: ${weakest[0]} (${weakest[1].toFixed(1)}) — рекомендуемый фокус на следующем занятии.`
+            }), mkCopyBtn);
+          });
+        }
         document.getElementById("mk-again")?.addEventListener("click", () => { mkStep = 0; mkRender(); });
         document.getElementById("mk-done")?.addEventListener("click", () => document.getElementById("mock-modal")?.classList.add("hidden"));
       }
@@ -4929,7 +4988,76 @@ Return ONLY valid JSON (no markdown fences) with these keys:
 
       document.getElementById("menu-open-b8")?.addEventListener("click", () => { document.getElementById("mobile-nav-drawer")?.classList.add("hidden"); if (typeof b8Open === "function") b8Open(); });
   
-    // ================= SECURE GEMINI PROXY HELPER (NETLIFY FUNCTION + OPTIONAL USER KEY) =================
+    // ================= TEACHER REPORT COPY HELPER (WITH IPHONE SAFARI FALLBACK) =================
+    function buildTeacherReport(opts) {
+      const dateStr = new Date().toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      const lines = [
+        "📋 Отчёт IELTS Mastery Studio",
+        `Раздел: ${opts.section || "IELTS"}`,
+        `Дата: ${dateStr}`,
+      ];
+      if (opts.task) lines.push(`Задание: ${String(opts.task).trim()}`);
+      lines.push("━━━━━━━━━━━━━━━━");
+      lines.push(`Overall Band: ${opts.overall ?? "—"}`);
+      if (Array.isArray(opts.criteria) && opts.criteria.length) {
+        opts.criteria.forEach(c => {
+          const head = c.name ? `${c.code} (${c.name})` : c.code;
+          const note = c.note ? ` — ${String(c.note).trim()}` : "";
+          lines.push(`• ${head}: ${c.score ?? "—"}${note}`);
+        });
+      }
+      if (opts.answer && String(opts.answer).trim()) {
+        lines.push("", `📝 ${opts.answerLabel || "Ответ ученика"}:`, String(opts.answer).trim());
+      }
+      if (opts.summary && String(opts.summary).trim()) {
+        lines.push("", "💡 Итог / совет (Band 8.0):", String(opts.summary).trim());
+      }
+      if (Array.isArray(opts.fixes) && opts.fixes.length) {
+        lines.push("", `🛠 ${opts.fixesTitle || "Ошибки и правки (Было → Стало)"}:`);
+        opts.fixes.forEach(f => lines.push(`• ${String(f).trim()}`));
+      }
+      if (opts.improved && String(opts.improved).trim()) {
+        lines.push("", "🚀 Улучшенный вариант (Band 8.0+):", String(opts.improved).trim());
+      }
+      return lines.join("\n");
+    }
+
+    function copyTextSafe(text, btn) {
+      const done = () => {
+        if (typeof showToast === "function") showToast("Скопировано ✓");
+        if (btn) {
+          if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+          btn.textContent = "Скопировано ✓";
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(() => { btn.textContent = btn.dataset.origLabel; }, 2000);
+        }
+      };
+      const fallback = () => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;font-size:16px;";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (ok) done();
+          else if (typeof showToast === "function") showToast("Не удалось скопировать — выделите текст вручную");
+        } catch (e) {
+          if (typeof showToast === "function") showToast("Не удалось скопировать — выделите текст вручную");
+        }
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    // ================= SECURE SERVER PROXY HELPER =================
     async function callGeminiSafe(model, payload) {
       const m = (model || "gemini-3.5-flash-lite").trim();
       const userKey = (typeof scState !== "undefined" && scState.apiKey) ? scState.apiKey.trim() : "";
