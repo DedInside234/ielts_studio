@@ -1,9 +1,8 @@
 // Netlify Function proxy for Gemini API (keeps GEMINI_API_KEY secret on the server)
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const ALLOWED_MODELS = new Set([
-  "gemini-2.5-flash",
-  "gemini-2.5-flash-lite",
-  "gemini-2.5-pro",
-  "gemini-2.0-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.8-flash",
 ]);
 
 exports.handler = async (event) => {
@@ -31,31 +30,15 @@ exports.handler = async (event) => {
       statusCode: 500,
       headers: cors,
       body: JSON.stringify({
-        error: { message: "GEMINI_API_KEY не задан в Netlify → Environment variables." },
+        error: { message: "GEMINI_API_KEY не задан в Netlify → Keys." },
       }),
     };
   }
 
-  const requiredPin = (process.env.STUDENT_PIN || "").trim();
-  if (requiredPin) {
-    const providedPin = (
-      event.headers["x-student-pin"] ||
-      event.headers["X-Student-Pin"] ||
-      ""
-    ).trim();
-    if (providedPin !== requiredPin) {
-      return {
-        statusCode: 401,
-        headers: cors,
-        body: JSON.stringify({ error: { message: "Неверный код доступа (STUDENT_PIN)." } }),
-      };
-    }
-  }
-
   try {
     const parsed = JSON.parse(event.body || "{}");
-    const requestedModel = String(parsed.model || "gemini-2.5-flash").trim();
-    const model = ALLOWED_MODELS.has(requestedModel) ? requestedModel : "gemini-2.5-flash";
+    const requestedModel = String(parsed.model || DEFAULT_MODEL).trim();
+    const model = ALLOWED_MODELS.has(requestedModel) ? requestedModel : DEFAULT_MODEL;
     const payload = parsed.payload;
 
     if (!payload || !Array.isArray(payload.contents)) {
