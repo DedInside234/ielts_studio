@@ -766,11 +766,11 @@
             IELTS Examiner · Speaking (FC/LR/GRA/PR) · Writing (TA/CC/LR/GRA)
           </span>
           <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">IELTS Coach — Speaking & Writing</h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Проверка по 4 официальным критериям IELTS: локально без ключей или с бесплатным Gemini API для разбора на Band 8.0+.</p>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Проверка по 4 официальным критериям IELTS с подробным разбором и примерами Band 8.0+.</p>
         </div>
         <button id="sc-btn-api-toggle" type="button" class="text-xs font-bold px-3.5 py-2 rounded-xl border border-indigo-500/30 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 transition flex items-center gap-2">
           <span id="sc-api-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span>Настройки Gemini API</span>
+          <span>Свой API-ключ (необязательно)</span>
         </button>
       </div>
 
@@ -781,11 +781,11 @@
           <button id="sc-btn-api-close" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">Скрыть</button>
         </div>
         <div class="grid sm:grid-cols-3 gap-2.5">
-          <input id="sc-api-key" type="password" placeholder="Вставь Gemini API Key (AIza...)" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1020] border border-slate-300/80 dark:border-white/15 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
-          <input id="sc-api-model" type="text" placeholder="Модель (gemini-2.5-flash)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1020] border border-slate-300/80 dark:border-white/15 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+          <input id="sc-api-key" type="password" placeholder="Свой API-ключ (если нужен)" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1020] border border-slate-300/80 dark:border-white/15 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+          <input id="sc-api-model" type="text" placeholder="Модель (по умолчанию)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1020] border border-slate-300/80 dark:border-white/15 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="sc-api-status" class="text-xs text-slate-500 dark:text-slate-400">Статус: локальный режим</span>
+          <span id="sc-api-status" class="text-xs text-slate-500 dark:text-slate-400">Статус: серверный режим</span>
           <div class="flex items-center gap-2">
             <button id="sc-btn-api-clear" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl border border-rose-500/30 text-rose-600 dark:text-rose-300 hover:bg-rose-500/10 transition">Очистить</button>
             <button id="sc-btn-api-save" type="button" class="text-xs font-bold px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition">Сохранить</button>
@@ -862,13 +862,13 @@
         <div class="mb-3 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/90 dark:bg-[#0b1020] p-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <button id="sc-rec-btn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[11px] font-extrabold transition">🎙 Записать голос</button>
-            <span id="sc-rec-status" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Самопрослушивание (локально)</span>
+            <span id="sc-rec-status" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Запись голоса готова</span>
           </div>
           <span id="sc-wpm-badge" class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[11px] font-black tabular-nums">Темп: — WPM</span>
           <audio id="sc-audio-player" controls class="hidden w-full h-9 mt-1"></audio>
           <div id="sc-audio-actions" class="hidden w-full flex flex-wrap items-center justify-between gap-2 pt-1">
             <button id="sc-eval-audio-btn" type="button" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 text-white text-xs font-extrabold shadow-md transition">
-              🎧 Оценить аудио FC + PR (Gemini API)
+              🎧 Оценить аудио FC + PR
             </button>
             <span id="sc-voice-name" class="text-[10px] font-semibold text-slate-400 truncate max-w-[200px]"></span>
           </div>
@@ -879,11 +879,8 @@
         <textarea id="sc-input" rows="5" placeholder="Твой ответ появится здесь во время записи (или напиши текст вручную)..." class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-[#0b1020] border border-slate-300/80 dark:border-white/15 text-sm sm:text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 leading-relaxed mb-4"></textarea>
 
         <div class="flex flex-wrap items-center gap-3">
-          <button id="sc-btn-eval-local" type="button" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 text-xs sm:text-sm font-extrabold transition">
-            Проверить локально (4 критерия)
-          </button>
-          <button id="sc-btn-eval-ai" type="button" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-indigo-500/25 transition">
-            Глубокий ИИ-разбор (Gemini API)
+          <button id="sc-btn-eval-ai" type="button" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-indigo-500/25 transition">
+            Оценить ответ (ИИ-разбор)
           </button>
         </div>
       </div>
@@ -892,7 +889,7 @@
       <div id="sc-results" class="hidden rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#101625] p-5 sm:p-7 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span id="sc-res-mode" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">Локальный анализ</span>
+            <span id="sc-res-mode" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">IELTS AI Examiner</span>
             <h3 class="text-lg sm:text-2xl font-black text-slate-900 dark:text-white mt-1.5">Оценка по критериям IELTS Speaking</h3>
           </div>
           <div class="text-center px-4 py-2 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-fuchsia-500/20 border border-indigo-400/30">
@@ -987,11 +984,8 @@
           <textarea id="wc-input" rows="9" placeholder="Вставь или напиши свой ответ Task 1 / Task 2 (разделяй абзацы пустой строкой)..." class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-[#0b1020] border border-slate-300/80 dark:border-white/15 text-sm sm:text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/50 leading-relaxed mb-4"></textarea>
 
           <div class="flex flex-wrap items-center gap-3">
-            <button id="wc-btn-eval-local" type="button" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 text-xs sm:text-sm font-extrabold transition">
-              Проверить локально (4 критерия)
-            </button>
-            <button id="wc-btn-eval-ai" type="button" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-sky-500/25 transition">
-              Разбор Band 8.0 (Gemini API)
+            <button id="wc-btn-eval-ai" type="button" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-sky-500/25 transition">
+              Разбор Band 8.0 (ИИ)
             </button>
             <button id="wc-btn-save-draft" type="button" class="px-3.5 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-extrabold transition">
               📌 Сохранить черновик
@@ -2522,7 +2516,7 @@
       { re: /\bless (people|cars|books|students|things|friends|hours)\b/i, msg: "С исчисляемыми во мн.ч. нужно «fewer», а не «less»." }
     ];
 
-    let scState = { part: "1", qIdx: 0, apiKey: "", apiModel: "gemini-2.5-flash", history: [] };
+    let scState = { part: "1", qIdx: 0, apiKey: "", apiModel: "gemini-3.5-flash-lite", history: [] };
     try { const raw = localStorage.getItem(SC_STORE_KEY); if (raw) scState = { ...scState, ...JSON.parse(raw) }; } catch (e) {}
     const scSave = () => { try { localStorage.setItem(SC_STORE_KEY, JSON.stringify(scState)); } catch (e) {} };
     const scQ = () => (SC_QUESTIONS[scState.part] || SC_QUESTIONS["1"])[scState.qIdx % (SC_QUESTIONS[scState.part] || SC_QUESTIONS["1"]).length];
@@ -2547,9 +2541,9 @@
     function scUpdateApiBadge() {
       const ok = Boolean(scState.apiKey && scState.apiKey.trim().length > 10);
       document.getElementById("sc-api-dot").className = "w-2 h-2 rounded-full " + (ok ? "bg-emerald-400" : "bg-sky-400");
-      document.getElementById("sc-api-status").textContent = ok ? `Статус: свой Gemini API (${scState.apiModel})` : "Статус: прокси Netlify (без своего ключа)";
+      document.getElementById("sc-api-status").textContent = ok ? "Статус: используется свой ключ" : "Статус: серверная проверка активна";
       document.getElementById("sc-api-key").value = scState.apiKey || "";
-      document.getElementById("sc-api-model").value = scState.apiModel || "gemini-2.5-flash";
+      document.getElementById("sc-api-model").value = scState.apiModel || "gemini-3.5-flash-lite";
     }
 
     function scRenderHistory() {
@@ -2682,17 +2676,17 @@ Question: ${q.q}${q.bullets ? "\nBullets: " + q.bullets.join("; ") : ""}
 Transcript: """${text}"""
 Respond ONLY with valid JSON:
 {"overall":7.0,"fc":{"score":7.0,"feedback_ru":"..."},"lr":{"score":7.0,"feedback_ru":"..."},"gra":{"score":6.5,"feedback_ru":"..."},"pr":{"score":"N/A","feedback_ru":"По тексту произношение не оценивается."},"fixes_ru":["Было -> Стало"],"band8_sample":"Natural Band 8.0+ improved answer","summary_ru":"Краткий совет"}`;
-        const model = (scState.apiModel || "gemini-2.5-flash").trim();
+        const model = (scState.apiModel || "gemini-3.5-flash-lite").trim();
         const res = await callGeminiSafe(model, {
           contents: [{ parts: [{ text: prompt }] }],
           generationConfig: { temperature: 0.3, responseMimeType: "application/json" }
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) { const ed = await res.json().catch(() => ({})); throw new Error(ed?.error?.message || `HTTP ${res.status}`); }
         const data = await res.json();
         const raw = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").replace(/^```json\s*/i,"").replace(/```\s*$/,"").trim();
         const p = JSON.parse(raw);
         return {
-          mode: `Gemini API (${model})`,
+          mode: "IELTS AI Examiner",
           overall: p.overall ?? "—",
           criteria: [
             { code: "FC", name: "Fluency & Coherence", score: p.fc?.score ?? "—", note: p.fc?.feedback_ru || "" },
@@ -2705,10 +2699,10 @@ Respond ONLY with valid JSON:
           summary: p.summary_ru || ""
         };
       } catch (e) {
-        showToast(`Ошибка Gemini API (${e.message}) — показываю локальный разбор`);
-        return scEvalLocal(text);
+        showToast(`Не удалось оценить (${e.message}). Попробуй ещё раз.`);
+        return null;
       } finally {
-        btn.disabled = false; btn.textContent = "Глубокий ИИ-разбор (Gemini API)";
+        btn.disabled = false; btn.textContent = "Оценить ответ (ИИ-разбор)";
       }
     }
 
@@ -2746,7 +2740,7 @@ Respond ONLY with valid JSON:
     document.getElementById("sc-btn-api-close").addEventListener("click", () => document.getElementById("sc-api-drawer").classList.add("hidden"));
     document.getElementById("sc-btn-api-save").addEventListener("click", () => {
       scState.apiKey = document.getElementById("sc-api-key").value.trim();
-      scState.apiModel = document.getElementById("sc-api-model").value.trim() || "gemini-2.5-flash";
+      scState.apiModel = document.getElementById("sc-api-model").value.trim() || "gemini-3.5-flash-lite";
       scSave(); scUpdateApiBadge(); showToast("Настройки API сохранены");
     });
     document.getElementById("sc-btn-api-clear").addEventListener("click", () => { scState.apiKey = ""; scSave(); scUpdateApiBadge(); showToast("Ключ удалён"); });
@@ -2757,7 +2751,7 @@ Respond ONLY with valid JSON:
     document.getElementById("sc-btn-prep").addEventListener("click", () => { scStartTimer(60); showToast("Минута подготовки пошла!"); });
     document.getElementById("sc-btn-clear").addEventListener("click", () => { document.getElementById("sc-input").value = ""; scStopTimer(); scTimerSec = 0; document.getElementById("sc-timer").textContent = "00:00"; scUpdateWords(); });
     document.getElementById("sc-input").addEventListener("input", scUpdateWords);
-    document.getElementById("sc-btn-eval-local").addEventListener("click", () => { const t = document.getElementById("sc-input").value.trim(); scShowResults(scEvalLocal(t), t); });
+    // Local check button removed by user request
     document.getElementById("sc-btn-eval-ai").addEventListener("click", async () => { const t = document.getElementById("sc-input").value.trim(); if (t.split(/\s+/).filter(Boolean).length < 8) { showToast("Добавь хотя бы 8–10 слов"); return; } scShowResults(await scEvalAI(t), t); });
     document.getElementById("sc-btn-clear-hist").addEventListener("click", () => { scState.history = []; scSave(); scRenderHistory(); showToast("История очищена"); });
 
@@ -3351,17 +3345,17 @@ Prompt: ${pr.q}
 Candidate Response: """${text}"""
 Respond ONLY with valid JSON:
 {"overall":7.0,"ta":{"score":7.0,"feedback_ru":"..."},"cc":{"score":7.0,"feedback_ru":"..."},"lr":{"score":7.0,"feedback_ru":"..."},"gra":{"score":6.5,"feedback_ru":"..."},"fixes_ru":["Было -> Стало"],"band8_sample":"A concise Band 8.0+ improved version","summary_ru":"Главный совет (1–2 предложения)"}`;
-        const model = (scState.apiModel || "gemini-2.5-flash").trim();
+        const model = (scState.apiModel || "gemini-3.5-flash-lite").trim();
         const res = await callGeminiSafe(model, {
           contents: [{ parts: [{ text: prompt }] }],
           generationConfig: { temperature: 0.25, responseMimeType: "application/json" }
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) { const ed = await res.json().catch(() => ({})); throw new Error(ed?.error?.message || `HTTP ${res.status}`); }
         const data = await res.json();
         const raw = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").replace(/^```json\s*/i,"").replace(/```\s*$/,"").trim();
         const p = JSON.parse(raw);
         return {
-          mode: `Gemini API (${model})`,
+          mode: "IELTS AI Examiner",
           overall: p.overall ?? "—",
           criteria: [
             { code: taKey, name: taName, score: p.ta?.score ?? "—", note: p.ta?.feedback_ru || "" },
@@ -3374,10 +3368,10 @@ Respond ONLY with valid JSON:
           summary: p.summary_ru || ""
         };
       } catch (e) {
-        showToast(`Ошибка Gemini API (${e.message}) — показываю локальный разбор`);
-        return wcEvalLocal(text);
+        showToast(`Не удалось оценить (${e.message}). Попробуй ещё раз.`);
+        return null;
       } finally {
-        btn.disabled = false; btn.textContent = "Глубокий ИИ-разбор (Gemini API)";
+        btn.disabled = false; btn.textContent = "Разбор Band 8.0 (ИИ)";
       }
     }
 
@@ -3417,7 +3411,7 @@ Respond ONLY with valid JSON:
     document.getElementById("wc-prompt-select").addEventListener("change", (e) => { wcState.pIdx = parseInt(e.target.value, 10) || 0; wcSave(); wcRender(); });
     document.getElementById("wc-btn-clear").addEventListener("click", () => { document.getElementById("wc-input").value = ""; wcUpdateCounts(); });
     document.getElementById("wc-input").addEventListener("input", wcUpdateCounts);
-    document.getElementById("wc-btn-eval-local").addEventListener("click", () => { const t = document.getElementById("wc-input").value.trim(); wcShowResults(wcEvalLocal(t), t); });
+    // Local check button removed by user request
     document.getElementById("wc-btn-eval-ai").addEventListener("click", async () => { const t = document.getElementById("wc-input").value.trim(); if (t.split(/\s+/).filter(Boolean).length < 30) { showToast("Добавь хотя бы 30 слов"); return; } wcShowResults(await wcEvalAI(t), t); });
     document.getElementById("wc-btn-clear-hist").addEventListener("click", () => { wcState.history = []; wcSave(); wcRenderHistory(); showToast("История очищена"); });
 
@@ -3968,8 +3962,8 @@ Respond ONLY with valid JSON:
       wcUpdatePlan();
     }
 
-    // Enhance wc-btn-eval-local with Band 8 clichés, repetitions & draft delta
-    document.getElementById("wc-btn-eval-local")?.addEventListener("click", () => {
+    // Enhance wc-btn-eval-ai with Band 8 clichés, repetitions & draft delta
+    document.getElementById("wc-btn-eval-ai")?.addEventListener("click", () => {
       setTimeout(() => {
         const txt = (document.getElementById("wc-input")?.value || "").trim();
         if (txt.split(/\s+/).filter(Boolean).length < 30) return;
@@ -4524,11 +4518,11 @@ Respond ONLY with valid JSON:
         return;
       }
       // Uses Netlify Function proxy by default, or optional user key if entered
-      const model = (typeof scState !== "undefined" && scState.apiModel) ? scState.apiModel : "gemini-2.5-flash";
+      const model = (typeof scState !== "undefined" && scState.apiModel) ? scState.apiModel : "gemini-3.5-flash-lite";
       const qText = document.getElementById("sc-q-text")?.textContent || "IELTS Speaking response";
 
       if (btn) { btn.disabled = true; btn.textContent = "⏳ Слушаю и оцениваю аудио..."; }
-      box.innerHTML = `<div class="text-slate-600 dark:text-slate-300 font-semibold">Отправляю аудиозапись в Gemini (${model}) для реального разбора произношения (PR) и беглости (FC)...</div>`;
+      box.innerHTML = `<div class="text-slate-600 dark:text-slate-300 font-semibold">Слушаю и оцениваю произношение (PR) и беглость (FC)...</div>`;
 
       try {
         const b64 = await blobToBase64(blob);
@@ -4574,7 +4568,7 @@ Return ONLY valid JSON (no markdown fences) with these keys:
 
         box.innerHTML = `
           <div class="flex items-center justify-between">
-            <span class="font-extrabold text-indigo-700 dark:text-indigo-300">🎧 Живой аудио-разбор Gemini</span>
+            <span class="font-extrabold text-indigo-700 dark:text-indigo-300">🎧 Живой аудио-разбор FC + PR</span>
             <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white font-black">Overall ${esc(r.overall || "—")}</span>
           </div>
           ${r.transcript ? `<div class="p-2 rounded-lg bg-slate-100/80 dark:bg-white/[0.04] text-[11px] italic text-slate-600 dark:text-slate-300">Услышано: «${esc(r.transcript)}»</div>` : ""}
@@ -4583,9 +4577,9 @@ Return ONLY valid JSON (no markdown fences) with these keys:
           ${r.tip_8 ? `<div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-semibold text-emerald-800 dark:text-emerald-200">🚀 К Band 8.0: ${esc(r.tip_8)}</div>` : ""}`;
       } catch (err) {
         box.innerHTML = `<div class="text-rose-600 dark:text-rose-400 font-bold">Не удалось оценить аудио: ${String(err.message || err)}</div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Проверь, что указан рабочий Gemini API-ключ и выбрана модель с поддержкой аудио (например, <code>gemini-2.5-flash</code>).</div>`;
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Подожди пару секунд и нажми кнопку ещё раз.</div>`;
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = "🎧 Оценить аудио FC + PR (Gemini API)"; }
+        if (btn) { btn.disabled = false; btn.textContent = "🎧 Оценить аудио FC + PR"; }
       }
     });
 
@@ -4937,7 +4931,7 @@ Return ONLY valid JSON (no markdown fences) with these keys:
   
     // ================= SECURE GEMINI PROXY HELPER (NETLIFY FUNCTION + OPTIONAL USER KEY) =================
     async function callGeminiSafe(model, payload) {
-      const m = (model || "gemini-2.5-flash").trim();
+      const m = (model || "gemini-3.5-flash-lite").trim();
       const userKey = (typeof scState !== "undefined" && scState.apiKey) ? scState.apiKey.trim() : "";
       if (userKey && userKey.length > 10) {
         return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(userKey)}`, {
