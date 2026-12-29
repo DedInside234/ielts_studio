@@ -1,25 +1,9 @@
-// Netlify Function proxy for Gemini API with 10s-safe timeout & fallback
-const FALLBACK_MODELS = [
+// Netlify Function proxy for Gemini API — fast rich Russian feedback
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+const ALLOWED_MODELS = new Set([
   "gemini-3.5-flash-lite",
   "gemini-3.8-flash",
-];
-
-async function callWithTimeout(url, body, timeoutMs) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const resp = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body,
-      signal: controller.signal,
-    });
-    const text = await resp.text();
-    return { ok: resp.ok, status: resp.status, text };
-  } finally {
-    clearTimeout(timer);
-  }
-}
+]);
 
 exports.handler = async (event) => {
   const cors = {
@@ -51,9 +35,13 @@ exports.handler = async (event) => {
     };
   }
 
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 9000);
+
   try {
     const parsed = JSON.parse(event.body || "{}");
-    const requestedModel = String(parsed.model || "").trim();
+    const requestedModel = String(parsed.model || DEFAULT_MODEL).trim();
+    const model = ALLOWED_MODELS.has(requestedModel) ? requestedModel : DEFAULT_MODEL;
     const payload = parsed.payload;
 
     if (!payload || !Array.isArray(payload.contents)) {
@@ -64,53 +52,38 @@ exports.handler = async (event) => {
       };
     }
 
+    payload.systemInstruction = {
+      parts: [{
+        text: "You are a strict, thorough Senior IELTS Examiner. Write ALL feedback, notes, explanations, tips, and summaries STRICTLY in Russian (на русском языке). Give specific, concrete, actionable critiques (cite exact phrases from the student's answer and explain why they lose marks and how to reach Band 8.0). Provide at least 4–6 concrete 'Было -> Стало' fixes in fixes_ru. Keep English ONLY for JSON keys, transcript, band8_sample, and quoted student words."
+      }]
+    };
+
     payload.generationConfig = {
       ...(payload.generationConfig || {}),
       responseMimeType: "application/json",
-      maxOutputTokens: 1536,
+      maxOutputTokens: 2048,
       temperature: 0.25,
     };
 
-    const queue = FALLBACK_MODELS.includes(requestedModel)
-      ? [requestedModel, ...FALLBACK_MODELS.filter((m) => m !== requestedModel)]
-      : [...FALLBACK_MODELS];
-payload.systemInstruction = {
-      parts: [{
-        text: "IMPORTANT: Write ALL feedback, explanations, notes, tips, and summaries STRICTLY in Russian (на русском языке). Keep English ONLY for JSON keys, transcript, band8_sample, and quoted student words inside fixes."
-      }]
-    };
-    const bodyStr = JSON.stringify(payload);
-    let lastStatus = 503;
-    let lastText = JSON.stringify({
-      error: { message: "Сервер Google отвечает слишком долго. Попробуй ещё раз через пару секунд." },
+    const upstreamUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const resp = await fetch(upstreamUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
     });
 
-    for (let i = 0; i < queue.length; i++) {
-      const model = queue[i];
-      const timeoutMs = i === 0 ? 4000 : 4500;
-      const upstreamUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      try {
-        const res = await callWithTimeout(upstreamUrl, bodyStr, timeoutMs);
-        if (res.ok) {
-          return { statusCode: res.status, headers: cors, body: res.text };
-        }
-        lastStatus = res.status;
-        lastText = res.text;
-        if (res.status !== 503 && res.status !== 429 && res.status !== 500) {
-          break;
-        }
-      } catch (e) {
-        // Timeout on attempt 1 -> immediately fall back to model 2
-        continue;
-      }
-    }
-
-    return { statusCode: lastStatus, headers: cors, body: lastText };
+    const text = await resp.text();
+    return { statusCode: resp.status, headers: cors, body: text };
   } catch (err) {
     return {
-      statusCode: 500,
+      statusCode: 504,
       headers: cors,
-      body: JSON.stringify({ error: { message: String(err.message || err) } }),
+      body: JSON.stringify({
+        error: { message: "Запрос превысил 9 сек — нажми кнопку ещё раз." },
+      }),
     };
+  } finally {
+    clearTimeout(timer);
   }
 };
