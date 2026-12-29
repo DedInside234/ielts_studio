@@ -1,0 +1,16 @@
+{
+  "name": "ielts-mastery-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IELTS Mastery Studio — 2 000 слов & 12 времён",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check netlify/functions/gemini.js",
+    "lint": "node --check server.js && node --check netlify/functions/gemini.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

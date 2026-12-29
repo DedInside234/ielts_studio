@@ -1,0 +1,6 @@
+{
+  "name": "IELTS Mastery Studio — 2 000 слов & 12 времён",
+  "description": "IELTS preparation studio with vocabulary flashcards, 12 English tenses, error correction, speaking & writing coach, reading, listening, and mock exams.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

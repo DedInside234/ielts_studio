@@ -1,9 +1,29 @@
 // Netlify Function proxy for Gemini API — fast rich Russian feedback
+const crypto = require("crypto");
+
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const ALLOWED_MODELS = new Set([
   "gemini-3.5-flash-lite",
   "gemini-3.8-flash",
 ]);
+
+function getHeaderCaseInsensitive(headers, name) {
+  if (!headers || typeof headers !== "object") return "";
+  const target = name.toLowerCase();
+  for (const [key, value] of Object.entries(headers)) {
+    if (key.toLowerCase() === target) {
+      return String(Array.isArray(value) ? value[0] : value || "").trim();
+    }
+  }
+  return "";
+}
+
+function pinsMatch(provided, expected) {
+  const bufA = Buffer.from(provided, "utf8");
+  const bufB = Buffer.from(expected, "utf8");
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
 
 exports.handler = async (event) => {
   const cors = {
@@ -22,6 +42,20 @@ exports.handler = async (event) => {
       headers: cors,
       body: JSON.stringify({ error: { message: "Method not allowed" } }),
     };
+  }
+
+  const studentPin = (process.env.STUDENT_PIN || "").trim();
+  if (studentPin) {
+    const providedPin = getHeaderCaseInsensitive(event.headers, "x-student-pin");
+    if (!providedPin || !pinsMatch(providedPin, studentPin)) {
+      return {
+        statusCode: 401,
+        headers: cors,
+        body: JSON.stringify({
+          error: { message: "Введите корректный код класса." },
+        }),
+      };
+    }
   }
 
   const apiKey = (process.env.GEMINI_API_KEY || "").trim();
@@ -61,7 +95,7 @@ exports.handler = async (event) => {
     payload.generationConfig = {
       ...(payload.generationConfig || {}),
       responseMimeType: "application/json",
-      maxOutputTokens: 2048,
+      maxOutputTokens: 4096,
       temperature: 0.25,
     };
 
@@ -76,11 +110,29 @@ exports.handler = async (event) => {
     const text = await resp.text();
     return { statusCode: resp.status, headers: cors, body: text };
   } catch (err) {
+    if (err && err.name === "AbortError") {
+      return {
+        statusCode: 504,
+        headers: cors,
+        body: JSON.stringify({
+          error: { message: "Запрос превысил 9 сек — нажми кнопку ещё раз." },
+        }),
+      };
+    }
+    if (err instanceof SyntaxError) {
+      return {
+        statusCode: 400,
+        headers: cors,
+        body: JSON.stringify({
+          error: { message: "Некорректный JSON в запросе." },
+        }),
+      };
+    }
     return {
-      statusCode: 504,
+      statusCode: 502,
       headers: cors,
       body: JSON.stringify({
-        error: { message: "Запрос превысил 9 сек — нажми кнопку ещё раз." },
+        error: { message: (err && err.message) ? err.message : "Ошибка соединения с сервером анализа." },
       }),
     };
   } finally {
