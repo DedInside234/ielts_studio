@@ -1485,16 +1485,138 @@
     function esc(s) {
       return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
-    function speak(text) {
+    const _TTS_RE = /^[A-Za-z0-9\s'’\-.,!?\/]+$/;
+    const _ttsAudio = new Audio();
+    _ttsAudio.preload = "auto";
+    const _ttsUrlCache = new Map();
+    let _ttsAbort = null;
+    let _ttsToken = 0;
+    let _ttsActiveBtn = null;
+    let _lastClickBtn = null;
+
+    document.addEventListener("pointerdown", (e) => {
+      _lastClickBtn = e.target && e.target.closest ? e.target.closest("button") : null;
+    }, true);
+
+    function _setTtsBtnState(btn, state) {
+      if (!btn || !btn.classList) return;
+      if (state === "loading") {
+        btn.dataset.ttsBusy = "1";
+        btn.classList.add("opacity-70", "animate-pulse");
+      } else if (state === "playing") {
+        btn.dataset.ttsBusy = "1";
+        btn.classList.remove("animate-pulse");
+        btn.classList.add("ring-2", "ring-indigo-400/70");
+      } else {
+        delete btn.dataset.ttsBusy;
+        btn.classList.remove("opacity-70", "animate-pulse", "ring-2", "ring-indigo-400/70");
+      }
+    }
+
+    function _clearTtsActiveBtn() {
+      if (_ttsActiveBtn) {
+        _setTtsBtnState(_ttsActiveBtn, "idle");
+        _ttsActiveBtn = null;
+      }
+    }
+
+    _ttsAudio.addEventListener("ended", _clearTtsActiveBtn);
+    _ttsAudio.addEventListener("error", _clearTtsActiveBtn);
+
+    function _stopAllSpeech() {
+      _ttsToken++;
+      if (_ttsAbort) { try { _ttsAbort.abort(); } catch (e) {} _ttsAbort = null; }
+      try { _ttsAudio.pause(); } catch (e) {}
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+      _clearTtsActiveBtn();
+    }
+
+    function _speakNative(text) {
       try {
         if (!("speechSynthesis" in window)) return;
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text); u.lang = accent;
+        const lang = (typeof accent === "string" && accent) ? accent : "en-GB";
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang;
         u.rate = (typeof speechRate === "number" ? speechRate : 0.92);
-        const bv = (typeof pickBestVoice === "function") ? pickBestVoice(accent) : null;
+        const bv = (typeof pickBestVoice === "function") ? pickBestVoice(lang) : null;
         if (bv) u.voice = bv;
         window.speechSynthesis.speak(u);
       } catch (e) {}
+    }
+
+    function speak(text, btnEl) {
+      const cleaned = String(text ?? "").trim().replace(/\s+/g, " ");
+      if (!cleaned) return;
+      _stopAllSpeech();
+      const myToken = _ttsToken;
+      if (cleaned.length > 80 || !_TTS_RE.test(cleaned)) {
+        _speakNative(cleaned);
+        return;
+      }
+      const btn = btnEl || _lastClickBtn || null;
+      _lastClickBtn = null;
+      const accCode = (typeof accent === "string" && accent === "en-US") ? "US" : "UK";
+      const cacheKey = `${accCode}:${cleaned.toLowerCase()}`;
+      const rate = (typeof speechRate === "number" && speechRate > 0) ? speechRate : 1.0;
+
+      const playBlobUrl = (blobUrl) => {
+        if (myToken !== _ttsToken) return;
+        _ttsActiveBtn = btn;
+        _setTtsBtnState(btn, "playing");
+        _ttsAudio.src = blobUrl;
+        _ttsAudio.playbackRate = rate;
+        const p = _ttsAudio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch((err) => {
+            if (myToken !== _ttsToken) return;
+            if (err && err.name === "AbortError") return;
+            _clearTtsActiveBtn();
+            _speakNative(cleaned);
+          });
+        }
+      };
+
+      const cached = _ttsUrlCache.get(cacheKey);
+      if (cached) {
+        playBlobUrl(cached);
+        return;
+      }
+
+      if (btn) { _ttsActiveBtn = btn; _setTtsBtnState(btn, "loading"); }
+      const ctrl = new AbortController();
+      _ttsAbort = ctrl;
+      const headers = {};
+      try {
+        const pin = (localStorage.getItem("ielts_student_pin") || "").trim();
+        if (pin) headers["X-Student-Pin"] = pin;
+      } catch (e) {}
+
+      fetch(`/api/tts?word=${encodeURIComponent(cleaned)}&accent=${accCode}`, {
+        method: "GET",
+        headers,
+        signal: ctrl.signal,
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.blob();
+        })
+        .then((blob) => {
+          if (myToken !== _ttsToken) return;
+          if (!blob || blob.size < 100) throw new Error("Empty audio");
+          const blobUrl = URL.createObjectURL(blob);
+          _ttsUrlCache.set(cacheKey, blobUrl);
+          playBlobUrl(blobUrl);
+        })
+        .catch((err) => {
+          if (myToken !== _ttsToken) return;
+          if (err && err.name === "AbortError") return;
+          _clearTtsActiveBtn();
+          _speakNative(cleaned);
+        })
+        .finally(() => {
+          if (_ttsAbort === ctrl) _ttsAbort = null;
+        });
     }
 
     const btnAccent = document.getElementById("btn-accent");
@@ -4538,19 +4660,16 @@ Respond ONLY with valid JSON:
       setTimeout(() => pickBestVoice(typeof accent === "string" ? accent : "en-GB"), 200);
     }
 
-    // Override sayText to also attach the best natural voice
+    // Override sayText to use cached studio TTS for short phrases and best natural voice for long texts
     sayText = function(txt) {
-      try {
-        if (!("speechSynthesis" in window)) return;
-        speechSynthesis.cancel();
-        const lang = (typeof accent === "string" && accent) ? accent : "en-GB";
-        const u = new SpeechSynthesisUtterance(txt);
-        u.lang = lang;
-        u.rate = (typeof speechRate === "number" ? speechRate : 1.0);
-        const bv = pickBestVoice(lang);
-        if (bv) u.voice = bv;
-        speechSynthesis.speak(u);
-      } catch (e) {}
+      const cleaned = String(txt ?? "").trim().replace(/\s+/g, " ");
+      if (!cleaned) return;
+      if (cleaned.length <= 80 && typeof speak === "function") {
+        speak(cleaned);
+        return;
+      }
+      _stopAllSpeech();
+      _speakNative(cleaned);
     };
 
     // ================= GEMINI NATIVE AUDIO EVALUATION (FC + LR + GRA + PR) =================

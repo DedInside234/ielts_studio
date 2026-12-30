@@ -5,6 +5,13 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/.netlify/functions/gemini", "/api/gemini"]
-  }
+    "run_worker_first": ["/.netlify/functions/gemini", "/api/gemini", "/api/tts"]
+  },
+  "d1_databases": [
+    {
+      "binding": "TTS_DB",
+      "database_name": "ielts-tts-cache",
+      "database_id": "9dc2a1ee-335d-46e8-8b5a-aac5cf38b3c1"
+    }
+  ]
 }
