@@ -124,6 +124,13 @@
     @keyframes drawerIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
     [id$="-modal"]:not(.hidden) > div { animation: modalIn 0.18s ease-out; margin-bottom: env(safe-area-inset-bottom, 0px); }
     @keyframes modalIn { from { opacity: 0; transform: scale(0.985) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @media (max-width: 640px) {
+      input:not([type="checkbox"]):not([type="radio"]),
+      textarea,
+      select {
+        font-size: 16px !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
@@ -161,40 +168,39 @@
       <div class="space-y-1.5">
         <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 px-1">База</div>
         <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
-          <button type="button" id="menu-open-zero" class="min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold transition">Старт с нуля</button>
-          <button type="button" data-nav="hub" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Колоды</button>
-          <button type="button" data-nav="verbs" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Глаголы</button>
-          <button type="button" data-nav="grammar" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Времена</button>
-          <button type="button" data-nav="fix" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Ошибки</button>
+          <button type="button" id="menu-open-zero" class="min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Старт с нуля</button>
+          <button type="button" data-nav="hub" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Колоды</button>
+          <button type="button" data-nav="verbs" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Глаголы</button>
+          <button type="button" data-nav="grammar" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Времена</button>
+          <button type="button" data-nav="fix" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Ошибки</button>
         </div>
       </div>
 
       <div class="space-y-1.5">
         <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 px-1">Экзамен</div>
         <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
-          <button type="button" id="menu-open-reading" class="min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold transition">Reading</button>
-          <button type="button" id="menu-open-listening" class="min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold transition">Listening</button>
-          <button type="button" data-nav="writing" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Writing</button>
-          <button type="button" data-nav="speaking" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Speaking</button>
-          <button type="button" id="menu-open-mock" class="min-h-[36px] px-2 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition col-span-2 sm:col-span-1">Mock Exam</button>
+          <button type="button" id="menu-open-reading" class="min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Reading</button>
+          <button type="button" id="menu-open-listening" class="min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Listening</button>
+          <button type="button" data-nav="writing" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Writing</button>
+          <button type="button" data-nav="speaking" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Speaking</button>
+          <button type="button" id="menu-open-mock" class="min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all col-span-2 sm:col-span-1">Mock Exam</button>
         </div>
       </div>
 
       <div class="space-y-1.5">
         <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 px-1">Рост и инструменты</div>
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-          <button type="button" data-nav="coach" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Coach</button>
-          <button type="button" id="menu-open-b8" class="min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold transition">0 → 8.0</button>
-          <button type="button" id="menu-open-models" class="min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold transition">Эталоны</button>
-          <button type="button" id="menu-open-roadmap" class="min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold transition">План</button>
-          <button type="button" data-nav="dictionary" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Словарь</button>
-          <button type="button" data-nav="import" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Импорт</button>
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
+          <button type="button" data-nav="coach" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Coach</button>
+          <button type="button" id="menu-open-b8" class="min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all">0 → 8.0</button>
+          <button type="button" id="menu-open-models" class="min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Эталоны</button>
+          <button type="button" id="menu-open-roadmap" class="min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all">План</button>
+          <button type="button" data-nav="dictionary" class="nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all">Словарь</button>
         </div>
       </div>
 
-      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/50 dark:border-white/[0.07]">
+      <div class="flex items-center justify-between gap-4 pt-3 mt-1 border-t border-slate-200/50 dark:border-white/[0.07]">
         <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500">made by damir · IELTS 0 → 8.0</span>
-        <button type="button" id="mob-reset-proxy" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 transition">Сброс</button>
+        <button type="button" id="mob-reset-proxy" class="shrink-0 ml-4 text-[11px] font-medium px-2.5 py-1 rounded-lg border border-slate-300/60 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:text-rose-400 hover:border-rose-500/30 hover:bg-rose-500/10 transition">Сброс</button>
       </div>
     </div>
     <div class="hidden">
@@ -208,10 +214,9 @@
         <button type="button" data-nav="writing" class="nav-btn px-1 py-1.5 rounded-xl text-[11px] font-semibold text-center whitespace-nowrap truncate transition-all">Writing</button>
         <button type="button" data-nav="speaking" class="nav-btn px-1 py-1.5 rounded-xl text-[11px] font-semibold text-center whitespace-nowrap truncate transition-all">Speaking</button>
       </div>
-      <div class="grid grid-cols-3 gap-1">
+      <div class="grid grid-cols-2 gap-1">
         <button type="button" data-nav="coach" class="nav-btn px-1 py-1.5 rounded-xl text-[11px] font-semibold text-center whitespace-nowrap truncate transition-all">Coach</button>
         <button type="button" data-nav="dictionary" class="nav-btn px-1 py-1.5 rounded-xl text-[11px] font-semibold text-center whitespace-nowrap truncate transition-all">Словарь</button>
-        <button type="button" data-nav="import" class="nav-btn px-1 py-1.5 rounded-xl text-[11px] font-semibold text-center whitespace-nowrap truncate transition-all">Импорт</button>
       </div>
     </div>
   </header>
@@ -238,7 +243,7 @@
             </div>
             <div class="flex items-center justify-between gap-3">
               <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight leading-tight">
-                IELTS Academic Studio <span class="text-indigo-300 font-bold text-sm sm:text-base">· Путь 0 → 8.0</span>
+                IELTS Academic Studio <span class="block sm:inline text-indigo-300 font-bold text-sm sm:text-base sm:ml-1.5 whitespace-nowrap">Путь 0 → 8.0</span>
               </h1>
               <button type="button" id="hero-toggle-compact" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-indigo-100 text-[11px] font-bold border border-white/15 transition">
                 Свернуть ▴
@@ -251,38 +256,41 @@
                   <input id="dash-exam-date" type="date" class="bg-transparent text-white font-extrabold outline-none text-[11px] [color-scheme:dark]" />
                   <span id="dash-days-left" class="text-emerald-300 font-black tabular-nums"></span>
                 </label>
-                <span class="px-2.5 py-1 rounded-lg bg-orange-500/20 border border-orange-400/30 text-orange-200 tabular-nums">🔥 <span id="dash-streak">1</span> дн. подряд</span>
-                <span id="dash-avg-band" class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/30 text-sky-200 tabular-nums">📊 Ср. балл: —</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.08] border border-white/15 text-slate-200 tabular-nums">🔥 <span id="dash-streak">1</span> дн. подряд</span>
+                <span id="dash-avg-band" class="px-2.5 py-1 rounded-lg bg-white/[0.08] border border-white/15 text-slate-200 tabular-nums">📊 Ср. балл: —</span>
               </div>
-              <div class="flex flex-wrap gap-2">
-              <button type="button" id="hero-go-grammar" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-400 hover:to-violet-400 text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-500/30 transition-all hover:-translate-y-0.5 active:translate-y-0">
-                Открыть 12 времён и грамматику →
-              </button>
-              <button type="button" id="hero-go-fix" class="px-4 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-100 text-xs sm:text-sm font-bold border border-rose-400/35 backdrop-blur transition-all hover:-translate-y-0.5">
-                Исправить 200 ошибок
-              </button>
-              <button type="button" id="hero-smart-review" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 text-xs sm:text-sm font-bold border border-amber-400/35 backdrop-blur transition-all hover:-translate-y-0.5 inline-flex items-center gap-1.5">
-                🧠 Повторить слабые <span id="hero-srs-count" class="px-1.5 py-0.5 rounded-full bg-amber-400/30 text-[10px] font-black tabular-nums">0</span>
-              </button>
-              <button type="button" id="hero-go-verbs" class="px-4 py-2.5 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 text-teal-100 text-xs sm:text-sm font-bold border border-teal-400/35 backdrop-blur transition-all hover:-translate-y-0.5">
-                Глаголы V1–V2–V3 (468)
-              </button>
-              <button type="button" id="hero-go-writing" class="px-4 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-100 text-xs sm:text-sm font-bold border border-sky-400/35 backdrop-blur transition-all hover:-translate-y-0.5">
-                Writing (1 000)
-              </button>
-              <button type="button" id="hero-go-speaking" class="px-4 py-2.5 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/30 text-fuchsia-100 text-xs sm:text-sm font-bold border border-fuchsia-400/35 backdrop-blur transition-all hover:-translate-y-0.5">
-                Speaking (1 000)
-              </button>
-              <button type="button" id="hero-go-coach" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 text-xs sm:text-sm font-bold border border-emerald-400/35 backdrop-blur transition-all hover:-translate-y-0.5">
-                Speaking Coach
-              </button>
-              <button type="button" id="hero-go-weak" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-semibold border border-white/15 backdrop-blur transition-all hover:-translate-y-0.5">
-                Повторить трудные слова
-              </button>
-              <button type="button" id="hero-open-b8" class="px-3.5 py-2 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/30 text-fuchsia-100 text-xs font-bold border border-fuchsia-400/35 transition">
-                🚀 Прокачка 0→8.0
-              </button>
-            </div>
+              <div class="space-y-2">
+                <button type="button" id="hero-smart-review" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-400 hover:to-violet-400 text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-500/30 transition-all hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2">
+                  <span>🧠 Повторить слабые (SRS)</span>
+                  <span id="hero-srs-count" class="px-1.5 py-0.5 rounded-full bg-white/20 text-[10px] font-black tabular-nums">0</span>
+                </button>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <button type="button" id="hero-go-grammar" class="px-3 py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] text-slate-100 text-xs font-semibold border border-white/15 backdrop-blur transition-all text-center truncate">
+                    12 времён и правила
+                  </button>
+                  <button type="button" id="hero-go-fix" class="px-3 py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] text-slate-100 text-xs font-semibold border border-white/15 backdrop-blur transition-all text-center truncate">
+                    200 ошибок
+                  </button>
+                  <button type="button" id="hero-go-verbs" class="px-3 py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] text-slate-100 text-xs font-semibold border border-white/15 backdrop-blur transition-all text-center truncate">
+                    Глаголы V1–V2–V3
+                  </button>
+                  <button type="button" id="hero-go-writing" class="px-3 py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] text-slate-100 text-xs font-semibold border border-white/15 backdrop-blur transition-all text-center truncate">
+                    Writing (1 000)
+                  </button>
+                  <button type="button" id="hero-go-speaking" class="px-3 py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] text-slate-100 text-xs font-semibold border border-white/15 backdrop-blur transition-all text-center truncate">
+                    Speaking (1 000)
+                  </button>
+                  <button type="button" id="hero-go-coach" class="px-3 py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] text-slate-100 text-xs font-semibold border border-white/15 backdrop-blur transition-all text-center truncate">
+                    Speaking Coach
+                  </button>
+                  <button type="button" id="hero-go-weak" class="px-3 py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] text-slate-100 text-xs font-semibold border border-white/15 backdrop-blur transition-all text-center truncate">
+                    Трудные слова (карточки)
+                  </button>
+                  <button type="button" id="hero-open-b8" class="px-3 py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] text-slate-100 text-xs font-semibold border border-white/15 backdrop-blur transition-all text-center truncate">
+                    Прокачка 0 → 8.0
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -827,7 +835,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <button id="sc-btn-mic" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold transition">
               <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
-              <span id="sc-mic-label">Начать запись</span>
+              <span id="sc-mic-label">Диктовка в текст</span>
             </button>
             <button id="sc-btn-prep" type="button" class="hidden px-3.5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-bold transition">1 мин подготовка</button>
             <button id="sc-btn-clear" type="button" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.07] hover:bg-slate-200 dark:hover:bg-white/[0.12] text-slate-600 dark:text-slate-300 text-xs font-bold transition">Очистить</button>
@@ -840,8 +848,8 @@
 
         <div class="mb-3 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/90 dark:bg-[#0b1020] p-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <button id="sc-rec-btn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[11px] font-extrabold transition">🎙 Записать голос</button>
-            <span id="sc-rec-status" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Запись голоса готова</span>
+            <button id="sc-rec-btn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[11px] font-extrabold transition">🎙 Записать аудио (для оценки речи)</button>
+            <span id="sc-rec-status" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Не записано</span>
           </div>
           <span id="sc-wpm-badge" class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[11px] font-black tabular-nums">Темп: — WPM</span>
           <audio id="sc-audio-player" controls class="hidden w-full h-9 mt-1"></audio>
@@ -907,8 +915,9 @@
           </div>
 
           <div id="wc-filter-bar" class="flex flex-wrap gap-1.5 mb-3"></div>
-          <div class="mb-3">
-            <select id="wc-prompt-select" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1020] border border-slate-300/70 dark:border-white/15 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500/40"></select>
+          <div class="mb-3 relative">
+            <select id="wc-prompt-select" class="w-full appearance-none truncate pl-3 pr-10 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1020] border border-slate-300/70 dark:border-white/15 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500/40"></select>
+            <svg class="w-4 h-4 text-slate-400 dark:text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </div>
 
           <div class="rounded-2xl border border-sky-500/20 bg-gradient-to-br from-sky-500/[0.07] via-indigo-500/[0.05] to-transparent p-4 sm:p-5 mb-4">
@@ -927,16 +936,16 @@
             </details>
           </div>
 
-          <div id="wc-limit-box" class="mb-3.5 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/90 dark:bg-[#0b1020] p-3">
+          <div id="wc-limit-box" class="mb-3.5 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/90 dark:bg-[#0b1020] p-2.5 sm:p-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-0.5">⏱ Таймер:</span>
-                <button type="button" data-wc-lim="0" class="wc-lim-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">Выкл</button>
-                <button type="button" data-wc-lim="900" class="wc-lim-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">15м</button>
-                <button type="button" data-wc-lim="1200" class="wc-lim-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">20м</button>
-                <button type="button" data-wc-lim="1800" class="wc-lim-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">30м</button>
-                <button type="button" data-wc-lim="2400" class="wc-lim-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">40м</button>
-                <button type="button" data-wc-lim="3600" class="wc-lim-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">60м</button>
+              <div class="flex items-center gap-1 flex-nowrap overflow-x-auto max-w-full">
+                <span class="text-[10px] sm:text-[11px] font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0 mr-0.5">⏱ Таймер:</span>
+                <button type="button" data-wc-lim="0" class="wc-lim-btn px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold whitespace-nowrap shrink-0 transition">Выкл</button>
+                <button type="button" data-wc-lim="900" class="wc-lim-btn px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold whitespace-nowrap shrink-0 transition">15м</button>
+                <button type="button" data-wc-lim="1200" class="wc-lim-btn px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold whitespace-nowrap shrink-0 transition">20м</button>
+                <button type="button" data-wc-lim="1800" class="wc-lim-btn px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold whitespace-nowrap shrink-0 transition">30м</button>
+                <button type="button" data-wc-lim="2400" class="wc-lim-btn px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold whitespace-nowrap shrink-0 transition">40м</button>
+                <button type="button" data-wc-lim="3600" class="wc-lim-btn px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold whitespace-nowrap shrink-0 transition">60м</button>
               </div>
               <div id="wc-lim-controls" class="hidden flex items-center gap-1.5">
                 <span id="wc-lim-display" class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-black tabular-nums">40:00</span>
@@ -1300,22 +1309,28 @@
   
   <!-- ================= FULL IELTS ACADEMIC READING MODAL ================= -->
   <div id="reading-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-slate-950/80 backdrop-blur-sm">
-    <div class="w-full max-w-5xl max-h-[94vh] overflow-y-auto rounded-3xl border border-slate-200/80 dark:border-white/15 bg-white dark:bg-[#101625] shadow-2xl p-4 sm:p-6 space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25">6 полных текстов · 66 вопросов</span>
-          <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1">📖 IELTS Academic Reading</h2>
+    <div class="w-full max-w-5xl max-h-[94vh] overflow-y-auto rounded-3xl border border-slate-200/80 dark:border-white/15 bg-white dark:bg-[#101625] shadow-2xl p-4 sm:p-6 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 whitespace-nowrap shrink-0">6 текстов · 66 вопр.</span>
+          </div>
+          <h2 class="text-base sm:text-xl font-black text-slate-900 dark:text-white mt-0.5 truncate">📖 Academic Reading</h2>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="rd-timer" class="px-2.5 py-1 rounded-xl bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-black tabular-nums">20:00</span>
-          <button id="rd-timer-btn" type="button" class="px-2.5 py-1 rounded-xl bg-sky-600 text-white text-[11px] font-bold">Старт</button>
-          <button id="rd-close" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/[0.08] text-slate-700 dark:text-slate-200 text-lg font-bold" aria-label="Закрыть">×</button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="rd-timer" class="px-2 py-1 rounded-xl bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-black tabular-nums whitespace-nowrap">20:00</span>
+          <button id="rd-timer-btn" type="button" class="px-2.5 py-1 rounded-xl bg-sky-600 text-white text-[11px] font-bold whitespace-nowrap">Старт</button>
+          <button id="rd-close" type="button" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-white/[0.08] text-slate-700 dark:text-slate-200 text-lg font-bold shrink-0" aria-label="Закрыть">×</button>
         </div>
       </div>
-      <div id="rd-tabs" class="flex flex-wrap gap-1.5"></div>
+      <div id="rd-tabs" class="relative"></div>
+      <div id="rd-mobile-toggle" class="grid lg:hidden grid-cols-2 gap-1 bg-slate-200/70 dark:bg-white/[0.06] p-1 rounded-2xl">
+        <button type="button" data-rdpane="passage" class="rd-pane-btn py-2 rounded-xl text-xs font-extrabold transition bg-white dark:bg-indigo-600 text-indigo-700 dark:text-white shadow-sm">Текст</button>
+        <button type="button" data-rdpane="questions" class="rd-pane-btn py-2 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-300">Вопросы</button>
+      </div>
       <div class="grid lg:grid-cols-2 gap-4">
         <div id="rd-passage" class="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50 dark:bg-[#0b1020] p-4 space-y-3 text-sm leading-relaxed text-slate-800 dark:text-slate-200 max-h-[62vh] overflow-y-auto"></div>
-        <div class="space-y-3 max-h-[62vh] overflow-y-auto pr-1">
+        <div id="rd-questions-wrap" class="hidden lg:block space-y-3 max-h-[62vh] overflow-y-auto pr-1">
           <div id="rd-questions" class="space-y-3"></div>
           <div class="flex flex-wrap items-center gap-2 pt-2">
             <button id="rd-check" type="button" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs sm:text-sm font-extrabold shadow-md">Проверить ответы</button>
@@ -1329,16 +1344,16 @@
 
   <!-- ================= FULL IELTS LISTENING MODAL ================= -->
   <div id="listening-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-slate-950/80 backdrop-blur-sm">
-    <div class="w-full max-w-3xl max-h-[94vh] overflow-y-auto rounded-3xl border border-slate-200/80 dark:border-white/15 bg-white dark:bg-[#101625] shadow-2xl p-4 sm:p-6 space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/25">Sections 1, 2, 3 (диалоги) & 4 · 9 тестов · 56 вопросов</span>
-          <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1">🎧 IELTS Listening Lab</h2>
+    <div class="w-full max-w-3xl max-h-[94vh] overflow-y-auto rounded-3xl border border-slate-200/80 dark:border-white/15 bg-white dark:bg-[#101625] shadow-2xl p-4 sm:p-6 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/25 whitespace-nowrap shrink-0">9 тестов · 56 вопр.</span>
+          <h2 class="text-base sm:text-xl font-black text-slate-900 dark:text-white mt-0.5 truncate">🎧 IELTS Listening Lab</h2>
         </div>
-        <button id="ls-close" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/[0.08] text-slate-700 dark:text-slate-200 text-lg font-bold" aria-label="Закрыть">×</button>
+        <button id="ls-close" type="button" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-white/[0.08] text-slate-700 dark:text-slate-200 text-lg font-bold shrink-0" aria-label="Закрыть">×</button>
       </div>
-      <div id="ls-tabs" class="flex flex-wrap gap-1.5"></div>
-      <div class="rounded-2xl border border-violet-500/25 bg-violet-500/[0.07] p-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div id="ls-tabs" class="relative"></div>
+      <div class="rounded-2xl border border-violet-500/25 bg-violet-500/[0.07] p-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <button id="ls-play" type="button" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold transition">▶ Прослушать аудио</button>
           <button id="ls-stop" type="button" class="px-3 py-2 rounded-xl bg-slate-200/80 dark:bg-white/10 text-xs font-bold">■ Стоп</button>
@@ -1504,9 +1519,15 @@
       });
       document.querySelectorAll(".nav-btn").forEach(btn => {
         const active = btn.dataset.nav === v;
-        btn.className = active
-          ? "nav-btn px-1 md:px-3 py-1.5 rounded-xl text-[11px] md:text-xs font-bold text-center whitespace-nowrap truncate transition-all duration-200 bg-white dark:bg-indigo-600 text-indigo-700 dark:text-white shadow-sm"
-          : "nav-btn px-1 md:px-3 py-1.5 rounded-xl text-[11px] md:text-xs font-semibold text-center whitespace-nowrap truncate transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+        if (btn.classList.contains("mob-nav-item")) {
+          btn.className = active
+            ? "nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl bg-indigo-600 text-white border border-indigo-500/60 shadow-sm text-xs font-bold text-center whitespace-nowrap truncate transition-all"
+            : "nav-btn mob-nav-item min-h-[36px] px-2 py-2 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/[0.08] text-xs font-semibold text-center whitespace-nowrap truncate transition-all";
+        } else {
+          btn.className = active
+            ? "nav-btn px-1 md:px-3 py-1.5 rounded-xl text-[11px] md:text-xs font-bold text-center whitespace-nowrap truncate transition-all duration-200 bg-white dark:bg-indigo-600 text-indigo-700 dark:text-white shadow-sm"
+            : "nav-btn px-1 md:px-3 py-1.5 rounded-xl text-[11px] md:text-xs font-semibold text-center whitespace-nowrap truncate transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+        }
       });
       if (v === "hub") renderHub();
       if (v === "grammar") renderGrammar();
@@ -2585,7 +2606,7 @@
         try { scRec.stop(); } catch (e) {}
         scStopTimer();
         document.getElementById("sc-btn-mic").classList.remove("sc-mic-live");
-        document.getElementById("sc-mic-label").textContent = "Начать запись";
+        document.getElementById("sc-mic-label").textContent = "Диктовка в текст";
         return;
       }
       scRec = new SC_SR(); scRec.lang = accent; scRec.continuous = true; scRec.interimResults = true;
@@ -2604,7 +2625,7 @@
       scRec.onend = () => { if (scRecording) { try { scRec.start(); } catch (e) {} } };
       scRecording = true; scStartTimer(null);
       document.getElementById("sc-btn-mic").classList.add("sc-mic-live");
-      document.getElementById("sc-mic-label").textContent = "Остановить запись";
+      document.getElementById("sc-mic-label").textContent = "Остановить диктовку";
       try { scRec.start(); } catch (e) { showToast("Не удалось запустить микрофон"); }
     }
 
@@ -2978,22 +2999,42 @@ Respond ONLY with valid JSON:
     const WC_PALETTE = ["#38bdf8", "#a78bfa", "#34d399", "#fbbf24", "#f87171", "#fb923c"];
     const wcEsc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
+    function wcNiceScale(dataMax, unit) {
+      const safe = Math.max(dataMax, 1);
+      const isPct = String(unit || "").includes("%") && safe <= 100;
+      const targetMax = isPct && safe > 80 ? 100 : safe * 1.06;
+      const rough = targetMax / 4;
+      const mag = Math.pow(10, Math.floor(Math.log10(rough)));
+      const mults = [1, 2, 2.5, 5, 10];
+      let step = mults[mults.length - 1] * mag;
+      for (const m of mults) {
+        const cand = m * mag;
+        if (cand >= rough) { step = cand; break; }
+      }
+      const maxV = Math.ceil(targetMax / step) * step;
+      const count = Math.max(1, Math.round(maxV / step));
+      return { maxV, step, count };
+    }
+
     function wcSvgLine(v, compact) {
       const W = compact ? 360 : 580, H = compact ? 200 : 250;
       const pad = { l: 44, r: 16, t: 18, b: 36 };
       const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
       const vals = v.series.flatMap(s => s.data);
-      const maxV = Math.max(...vals, 1) * 1.12;
-      const minV = Math.min(0, ...vals);
+      const { maxV, step, count } = wcNiceScale(Math.max(...vals, 1), v.unit);
+      const rawMin = Math.min(0, ...vals);
+      const minV = rawMin < 0 ? Math.floor(rawMin / step) * step : 0;
+      const totalTicks = Math.max(1, Math.round((maxV - minV) / step));
       const span = Math.max(maxV - minV, 1);
       const xAt = i => pad.l + (v.labels.length > 1 ? (i / (v.labels.length - 1)) * plotW : plotW / 2);
       const yAt = y => pad.t + plotH - ((y - minV) / span) * plotH;
       let g = "";
-      for (let t = 0; t <= 4; t++) {
-        const yv = minV + (span * t) / 4;
+      for (let t = 0; t <= totalTicks; t++) {
+        const yv = minV + step * t;
         const yp = yAt(yv);
+        const lblVal = Number.isInteger(yv) ? yv : Math.round(yv * 10) / 10;
         g += `<line x1="${pad.l}" y1="${yp.toFixed(1)}" x2="${W - pad.r}" y2="${yp.toFixed(1)}" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 3"/>`;
-        g += `<text x="${pad.l - 6}" y="${(yp + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.65">${Math.round(yv * 10) / 10}</text>`;
+        g += `<text x="${pad.l - 6}" y="${(yp + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.65">${lblVal}</text>`;
       }
       v.labels.forEach((lbl, i) => {
         g += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.75">${wcEsc(lbl)}</text>`;
@@ -3022,18 +3063,19 @@ Respond ONLY with valid JSON:
       const pad = { l: 42, r: 12, t: 22, b: 38 };
       const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
       const vals = v.series.flatMap(s => s.data);
-      const maxV = Math.max(...vals, 1) * 1.16;
+      const { maxV, step, count } = wcNiceScale(Math.max(...vals, 1), v.unit);
       const nCat = v.labels.length, nSer = v.series.length;
       const catW = plotW / Math.max(1, nCat);
       const barW = Math.min(28, (catW * 0.72) / Math.max(1, nSer));
       const groupW = barW * nSer + (nSer - 1) * 3;
       const yAt = y => pad.t + plotH - (y / maxV) * plotH;
       let g = "";
-      for (let t = 0; t <= 4; t++) {
-        const yv = (maxV * t) / 4;
+      for (let t = 0; t <= count; t++) {
+        const yv = step * t;
         const yp = yAt(yv);
+        const lblVal = Number.isInteger(yv) ? yv : Math.round(yv * 10) / 10;
         g += `<line x1="${pad.l}" y1="${yp.toFixed(1)}" x2="${W - pad.r}" y2="${yp.toFixed(1)}" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 3"/>`;
-        g += `<text x="${pad.l - 6}" y="${(yp + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.65">${Math.round(yv * 10) / 10}</text>`;
+        g += `<text x="${pad.l - 6}" y="${(yp + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.65">${lblVal}</text>`;
       }
       v.labels.forEach((lbl, ci) => {
         const cx = pad.l + catW * ci + catW / 2;
@@ -3467,8 +3509,8 @@ Respond ONLY with valid JSON:
         document.querySelectorAll("." + btnClass).forEach(b => {
           const act = Number(b.dataset[dataAttr]) === limitSec;
           b.className = act
-            ? `${btnClass} px-2 py-1 rounded-lg text-[11px] font-bold transition bg-sky-600 text-white shadow-sm`
-            : `${btnClass} px-2 py-1 rounded-lg text-[11px] font-bold transition bg-slate-200/70 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-white/[0.12]`;
+            ? `${btnClass} px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold whitespace-nowrap shrink-0 transition bg-sky-600 text-white shadow-sm`
+            : `${btnClass} px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold whitespace-nowrap shrink-0 transition bg-slate-200/70 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-white/[0.12]`;
         });
         const ctrl = document.getElementById(`${prefix}-lim-controls`);
         const wrap = document.getElementById(`${prefix}-lim-bar-wrap`);
@@ -4069,11 +4111,11 @@ Respond ONLY with valid JSON:
             const wb = document.getElementById("sc-wpm-badge");
             if (wb) wb.textContent = `Темп: ${wpm} WPM ${wpm>=120 && wpm<=160 ? "✓" : (wpm<120 ? "(медленно)" : "(быстро)")}`;
           }
-          if (btn) btn.textContent = "🎙 Записать снова";
-          if (st) st.textContent = `Запись ${sec} сек готова — переслушай!`;
+          if (btn) btn.textContent = "🎙 Перезаписать аудио";
+          if (st) st.textContent = `Запись готова ✓ (${sec} сек — можно прослушать и оценить)`;
         };
         scVoiceRec.start();
-        if (btn) btn.textContent = "⏹ Стоп запись";
+        if (btn) btn.textContent = "⏹ Стоп запись аудио";
         if (st) st.textContent = "Идёт запись... (хранится только у тебя)";
       } catch (e) {
         if (st) st.textContent = "Нет доступа к микрофону";
@@ -4533,7 +4575,7 @@ Respond ONLY with valid JSON:
 
       const blob = window.scLastAudioBlob;
       if (!blob) {
-        box.innerHTML = `<div class="text-amber-600 dark:text-amber-300 font-bold">Сначала запиши свой голос кнопкой «🎙 Записать голос».</div>`;
+        box.innerHTML = `<div class="text-amber-600 dark:text-amber-300 font-bold">Сначала запиши аудио кнопкой «🎙 Записать аудио (для оценки речи)».</div>`;
         return;
       }
       // Uses Netlify Function proxy by default, or optional user key if entered
@@ -4640,12 +4682,52 @@ Return ONLY valid JSON (no markdown fences) with these keys:
     const rdSave = () => { try { localStorage.setItem("ielts_rd_ans_v1", JSON.stringify(rdAns)); } catch (e) {} };
     const rdFmt = s => `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
     function rdStopTimer() { if (rdTimerId) { clearInterval(rdTimerId); rdTimerId = null; } const b = document.getElementById("rd-timer-btn"); if (b) b.textContent = "Старт"; }
+    let rdMobilePane = "passage";
+    function rdSyncPane() {
+      const pEl = document.getElementById("rd-passage");
+      const qEl = document.getElementById("rd-questions-wrap");
+      if (pEl) {
+        pEl.classList.toggle("hidden", rdMobilePane !== "passage");
+        pEl.classList.add("lg:block");
+      }
+      if (qEl) {
+        qEl.classList.toggle("hidden", rdMobilePane !== "questions");
+        qEl.classList.add("lg:block");
+      }
+      document.querySelectorAll(".rd-pane-btn").forEach(b => {
+        const act = b.dataset.rdpane === rdMobilePane;
+        b.className = act
+          ? "rd-pane-btn py-2 rounded-xl text-xs font-extrabold transition bg-white dark:bg-indigo-600 text-indigo-700 dark:text-white shadow-sm"
+          : "rd-pane-btn py-2 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-300";
+      });
+    }
+    document.querySelectorAll(".rd-pane-btn").forEach(b => b.addEventListener("click", () => {
+      rdMobilePane = b.dataset.rdpane === "questions" ? "questions" : "passage";
+      rdSyncPane();
+    }));
+
     function rdRender() {
       const tabs = document.getElementById("rd-tabs");
       if (tabs) {
-        tabs.innerHTML = RD_TESTS.map((t, i) => `<button type="button" data-rdi="${i}" class="px-3 py-1.5 rounded-full text-[11px] font-bold transition ${rdIdx===i?'bg-indigo-600 text-white':'bg-slate-200/70 dark:bg-white/[0.07] text-slate-600 dark:text-slate-300'}">${rlEsc(t.title)}</button>`).join("");
-        tabs.querySelectorAll("[data-rdi]").forEach(b => b.addEventListener("click", () => { rdStopTimer(); rdIdx = Number(b.dataset.rdi); rdSec = 1200; rdChecked = false; document.getElementById("rd-timer").textContent = "20:00"; document.getElementById("rd-score")?.classList.add("hidden"); rdRender(); }));
+        let sel = document.getElementById("rd-select");
+        if (!sel) {
+          tabs.innerHTML = `<select id="rd-select" aria-label="Выбор текста Reading" class="w-full appearance-none truncate pl-3 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1020] border border-slate-300/80 dark:border-white/15 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"></select><svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>`;
+          sel = document.getElementById("rd-select");
+          sel.innerHTML = RD_TESTS.map((t, i) => `<option value="${i}">${rlEsc(t.title)}</option>`).join("");
+          sel.addEventListener("change", () => {
+            rdStopTimer();
+            rdIdx = Number(sel.value) || 0;
+            rdSec = 1200;
+            rdChecked = false;
+            rdMobilePane = "passage";
+            document.getElementById("rd-timer").textContent = "20:00";
+            document.getElementById("rd-score")?.classList.add("hidden");
+            rdRender();
+          });
+        }
+        sel.value = String(rdIdx);
       }
+      rdSyncPane();
       const t = RD_TESTS[rdIdx];
       document.getElementById("rd-passage").innerHTML = `<div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">${rlEsc(t.title)} · ${rlEsc(t.level)}</div>` +
         t.paragraphs.map(([lettr, p]) => `<p><strong class="text-indigo-600 dark:text-indigo-300 mr-1.5">[${lettr}]</strong>${rlEsc(p)}</p>`).join("");
@@ -4657,7 +4739,7 @@ Return ONLY valid JSON (no markdown fences) with these keys:
         const fb = rdChecked ? `<div class="text-[11px] font-semibold mt-1.5 ${isOk ? 'text-emerald-600 dark:text-emerald-300' : 'text-rose-500'}">${isOk ? '✓ Верно! ' : `✗ Ответ: ${rlEsc(q.ans)}. `}${rlEsc(q.why)}</div>` : "";
         let ctrl = "";
         if (q.type === "gap") {
-          ctrl = `<input type="text" data-rdq="${q.id}" value="${rlEsc(val)}" placeholder="1 слово из текста..." class="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-[#101625] border border-slate-300/80 dark:border-white/15 text-xs text-slate-900 dark:text-white" />`;
+          ctrl = `<input type="text" data-rdq="${q.id}" value="${rlEsc(val)}" placeholder="1 слово из текста..." class="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#101625] border border-slate-300/80 dark:border-white/15 text-base sm:text-xs text-slate-900 dark:text-white" />`;
         } else {
           ctrl = `<div class="flex flex-wrap gap-1.5">` + q.opts.map(opt => `<button type="button" data-rdq="${q.id}" data-rdv="${rlEsc(opt)}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${val===opt?'bg-indigo-600 text-white':'bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-200'}">${rlEsc(opt)}</button>`).join("") + `</div>`;
         }
@@ -4697,14 +4779,31 @@ Return ONLY valid JSON (no markdown fences) with these keys:
     // Protected from accidental backdrop close on mobile; use × button.
 
     // --- LISTENING ---
+    LS_TESTS.sort((a, b) => {
+      const secNum = item => Number((String(item.section || "").match(/Section\s+(\d+)/i) || [])[1]) || 99;
+      return secNum(a) - secNum(b);
+    });
     let lsIdx = 0, lsChecked = false, lsAns = {}, lsShowScript = false;
     try { const r = localStorage.getItem("ielts_ls_ans_v1"); if (r) lsAns = JSON.parse(r); } catch (e) {}
     const lsSave = () => { try { localStorage.setItem("ielts_ls_ans_v1", JSON.stringify(lsAns)); } catch (e) {} };
     function lsRender() {
       const tabs = document.getElementById("ls-tabs");
       if (tabs) {
-        tabs.innerHTML = LS_TESTS.map((t, i) => `<button type="button" data-lsi="${i}" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold transition ${lsIdx===i?'bg-violet-600 text-white':'bg-slate-200/70 dark:bg-white/[0.07] text-slate-600 dark:text-slate-300'}">${rlEsc(t.section)}</button>`).join("");
-        tabs.querySelectorAll("[data-lsi]").forEach(b => b.addEventListener("click", () => { try { speechSynthesis.cancel(); } catch(e){} lsIdx = Number(b.dataset.lsi); lsChecked = false; lsShowScript = false; document.getElementById("ls-score")?.classList.add("hidden"); lsRender(); }));
+        let sel = document.getElementById("ls-select");
+        if (!sel) {
+          tabs.innerHTML = `<select id="ls-select" aria-label="Выбор теста Listening" class="w-full appearance-none truncate pl-3 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1020] border border-slate-300/80 dark:border-white/15 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500/40"></select><svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>`;
+          sel = document.getElementById("ls-select");
+          sel.innerHTML = LS_TESTS.map((t, i) => `<option value="${i}">${rlEsc(t.section)}</option>`).join("");
+          sel.addEventListener("change", () => {
+            try { speechSynthesis.cancel(); } catch(e){}
+            lsIdx = Number(sel.value) || 0;
+            lsChecked = false;
+            lsShowScript = false;
+            document.getElementById("ls-score")?.classList.add("hidden");
+            lsRender();
+          });
+        }
+        sel.value = String(lsIdx);
       }
       const t = LS_TESTS[lsIdx];
       const scBox = document.getElementById("ls-script");
@@ -4719,7 +4818,7 @@ Return ONLY valid JSON (no markdown fences) with these keys:
         const fb = lsChecked ? `<div class="text-[10px] font-bold mt-1 ${ok?'text-emerald-600 dark:text-emerald-300':'text-rose-500'}">${ok?'✓ Верно!':`✗ Ответ: ${rlEsc(q.ans)}`}</div>` : "";
         return `<div class="rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50 dark:bg-[#0b1020] p-3">
           <div class="text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">${i+1}. ${rlEsc(q.label)} <span class="text-slate-400 font-normal">(${rlEsc(q.hint)})</span></div>
-          <input type="text" data-lsq="${q.id}" value="${rlEsc(val)}" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#101625] border border-slate-300/80 dark:border-white/15 text-xs text-slate-900 dark:text-white" />
+          <input type="text" data-lsq="${q.id}" value="${rlEsc(val)}" class="w-full px-2.5 py-2 rounded-lg bg-white dark:bg-[#101625] border border-slate-300/80 dark:border-white/15 text-base sm:text-xs text-slate-900 dark:text-white" />
           ${fb}
         </div>`;
       }).join("");
